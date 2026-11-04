@@ -637,3 +637,24 @@ Satu catatan penting: ini mengekstrak **isi utama artikel**, bukan melakukan ran
 [2]: https://santrikoding.com/tutorial-membuat-aplikasi-al-quran-dengan-flutter-3-konfigurasi-tema "Tutorial Membuat Aplikasi Al-Quran Dengan Flutter #3: Konfigurasi Tema — SantriKoding.com — Website Belajar Coding Bahasa Indonesia Secara Terstruktur.
 "
 [3]: https://trafilatura.readthedocs.io/en/stable/usage-cli.html?utm_source=chatgpt.com "On the command-line — Trafilatura 2.2.0 documentation"
+
+
+
+To convert a .docx file to an image (PNG or JPG) on Linux using LibreOffice, the standard command-line workflow is a two-step process: convert the DOCX to a PDF using LibreOffice, and then convert the PDF to images using ImageMagick. [1] (https://ask.libreoffice.org/t/use-soffice-to-convert-from-doc-to-png-images/41621), [2] (https://superuser.com/questions/718767/is-there-any-command-line-docx-to-image-converter-available)
+
+Step 1: Convert DOCX to PDF with LibreOffice
+
+Run the following command in your terminal to export the .docx file as a PDF in headless mode:
+bash
+libreoffice --headless --convert-to pdf document.docx
+Use code with caution.
+
+Step 2: Convert PDF to Image(s) with ImageMagick
+
+Use ImageMagick's convert (or magick) command to turn the generated PDF into one or more image files (each page becomes a separate image): [1] (https://superuser.com/questions/718767/is-there-any-command-line-docx-to-image-converter-available), [2] (https://ask.libreoffice.org/t/use-soffice-to-convert-from-doc-to-png-images/41621)
+bash
+convert -density 300 document.pdf -quality 100 output.png
+Use code with caution.
+(If you want JPG format instead, just change output.png to output.jpg).
+If you need help with batch conversion for multiple files or adjusting the image resolution and DPI, let me know!
+
