@@ -658,3 +658,10 @@ Use code with caution.
 (If you want JPG format instead, just change output.png to output.jpg).
 If you need help with batch conversion for multiple files or adjusting the image resolution and DPI, let me know!
 
+- https://drive.google.com/drive/folders/1XpIFIZXVqfn2GBqbifuVkG1Ix5E_pSoN
+- https://drive.google.com/drive/folders/1W8YffJrLX32h11Oll4PWTSvA_1Ht6X_l
+- https://drive.google.com/drive/folders/1DuAWtsMZvhkms4TXuecA_t98RhmanpPq?usp=drive_link
+- https://drive.google.com/drive/folders/1x5HZ8uoq5QiN8kMujmODNhEhjuUyx_2D?usp=drive_link
+- https://drive.google.com/drive/folders/15Pz2hWEbhsezVebGm51nkXSkOJKRC97H
+- https://drive.google.com/drive/folders/1MjT-MpU37M-0UNe5Pxuv7f8OWii_0gMy
+- https://drive.google.com/drive/folders/108zuEO4jUu_lrQdArHhG3Yy9017dRnwA?hl=ID
