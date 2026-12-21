@@ -658,6 +658,66 @@ Use code with caution.
 (If you want JPG format instead, just change output.png to output.jpg).
 If you need help with batch conversion for multiple files or adjusting the image resolution and DPI, let me know!
 
+___
+
+Jika Anda memakai **Kali Linux XFCE** di laptop, Anda bisa menguji skenario tanggal **1 Januari 2027** lewat **terminal / CLI XFCE** atau **PHP/Laravel (`Carbon::setTestNow`)**.
+
+---
+
+### 1. Cara Paling Aman: Pakai `Carbon::setTestNow()` (Tanpa Ubah Jam Kali Linux)
+
+Karena Anda sudah menjalankan Laravel di Kali Linux, cara ini paling aman untuk menguji `WoIdGenerator`, `insertDataWo`, atau `processToWo` tanpa mengubah jam sistem operasi:
+
+* **Lewat PHPUnit / Pest (`php artisan test`):** set `Carbon::setTestNow(Carbon::parse('2027-01-01 00:00:00', 'Asia/Jakarta'))` di dalam test, lalu reset dengan `Carbon::setTestNow()` di blok `finally`.
+* **Lewat `php artisan tinker` di terminal XFCE:** jalankan `php artisan tinker`, lalu panggil `\Carbon\Carbon::setTestNow(\Carbon\Carbon::parse('2027-01-01 00:00:00', 'Asia/Jakarta'));` sebelum mengetes `WoIdGenerator`.
+
+---
+
+### 2. Mengubah Jam Kali Linux XFCE Sementara (Untuk Uji Lewat Browser / Web Server)
+
+Jika Anda ingin menguji alur penuh lewat browser (`http://...`) tanpa mengedit kode *controller*, ubah waktu sistem sementara di terminal XFCE:
+
+1. **Matikan sinkronisasi waktu otomatis (NTP/timesyncd)** agar waktu tidak langsung ditarik balik ke waktu internet:
+```bash
+sudo timedatectl set-ntp false
+
+```
+
+
+2. **Set tanggal ke 1 Januari 2027** (sesuaikan jam & *timezone* jika perlu):
+```bash
+sudo timedatectl set-timezone Asia/Jakarta
+sudo date -s "2027-01-01 00:05:00"
+
+```
+
+
+*(Alternatif jika `timedatectl` tidak aktif di lingkungan/container Anda: pakai `sudo date -s "2027-01-01 00:05:00"`.)*
+3. **Cek apakah tanggal sudah berubah:**
+```bash
+date
+
+```
+
+
+4. **Kembalikan jam ke waktu asli setelah selesai testing:**
+```bash
+sudo timedatectl set-ntp true
+
+```
+
+
+Jika `timedatectl` tidak tersedia atau waktu belum kembali, sinkronkan manual dengan `ntpdate` / `rdate` atau ubah kembali lewat `sudo date -s "..."` dan pengaturan **Date & Time** di menu aplikasi XFCE.
+
+---
+
+### Catatan Penting Saat Mengubah Jam di Kali Linux
+
+* **Jangan biarkan jam meleset terlalu lama:** Sertifikat HTTPS/TLS, *session/cookie*, *cache*, *cron/scheduler*, dan *package manager* (`apt`) bisa bermasalah jika jam sistem berada di masa depan.
+* **Restart layanan bila perlu:** Jika PHP-FPM, Nginx/Apache, atau `php artisan serve` sudah berjalan sebelum jam diubah, restart layanan tersebut jika diperlukan agar membaca waktu baru dengan konsisten.
+
+___
+
 - https://drive.google.com/drive/folders/1XpIFIZXVqfn2GBqbifuVkG1Ix5E_pSoN
 - https://drive.google.com/drive/folders/1W8YffJrLX32h11Oll4PWTSvA_1Ht6X_l
 - https://drive.google.com/drive/folders/1DuAWtsMZvhkms4TXuecA_t98RhmanpPq?usp=drive_link
